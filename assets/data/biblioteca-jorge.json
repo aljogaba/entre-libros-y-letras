@@ -1,5 +1,25 @@
 [
   {
+    "id": "ahora-el-pueblo-hacia-la-revolucion-ciudadana",
+    "titulo": "¡Ahora el pueblo! Hacia la revolución ciudadana",
+    "autor": "Jean-Luc Mélenchon",
+    "editorial": "Fondo de Cultura Económica",
+    "anio": 2025,
+    "coleccion": "Tezontle",
+    "isbn": "9786071687029",
+    "portada": null
+  },
+  {
+    "id": "como-funciona-una-celula-fisiologia-celular",
+    "titulo": "¿Cómo funciona una célula? Fisiología celular",
+    "autor": "Antonio Peña",
+    "editorial": "Fondo de Cultura Económica",
+    "anio": 2009,
+    "coleccion": "La Ciencia para Todos",
+    "isbn": null,
+    "portada": null
+  },
+  {
     "id": "1984",
     "titulo": "1984",
     "autor": "George Orwell",
@@ -37,6 +57,16 @@
     "anio": 2023,
     "coleccion": "Colección Popular",
     "isbn": "9786071681232",
+    "portada": null
+  },
+  {
+    "id": "bhagavad-gita",
+    "titulo": "Bhagavad-gītā tal como es",
+    "autor": "A. C. Bhaktivedanta Swami Prabhupada",
+    "editorial": "The Bhaktivedanta Book Trust",
+    "anio": null,
+    "coleccion": null,
+    "isbn": "9789878975191",
     "portada": null
   },
   {
@@ -1067,26 +1097,6 @@
     "anio": 2025,
     "coleccion": "25 para el 25",
     "isbn": "9786071690197",
-    "portada": null
-  },
-  {
-    "id": "ahora-el-pueblo-hacia-la-revolucion-ciudadana",
-    "titulo": "¡Ahora el pueblo! Hacia la revolución ciudadana",
-    "autor": "Jean-Luc Mélenchon",
-    "editorial": "Fondo de Cultura Económica",
-    "anio": 2025,
-    "coleccion": "Tezontle",
-    "isbn": "9786071687029",
-    "portada": null
-  },
-  {
-    "id": "como-funciona-una-celula-fisiologia-celular",
-    "titulo": "¿Cómo funciona una célula? Fisiología celular",
-    "autor": "Antonio Peña",
-    "editorial": "Fondo de Cultura Económica",
-    "anio": 2009,
-    "coleccion": "La Ciencia para Todos",
-    "isbn": null,
     "portada": null
   }
 ]
