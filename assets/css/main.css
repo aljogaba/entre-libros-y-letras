@@ -83,9 +83,10 @@ section[id]{scroll-margin-top:94px}
   max-width:none;
   margin:0;
   aspect-ratio:auto;
-  overflow:visible;
-  background:transparent;
-  box-shadow:none;
+  overflow:hidden;
+  background:#fff;
+  border-radius:8px;
+  box-shadow:0 25px 45px rgba(28,32,21,.25);
 }
 .current-cover-stack .current-cover-item .cover-frame img{
   position:relative;
@@ -93,9 +94,9 @@ section[id]{scroll-margin-top:94px}
   width:100%;
   height:auto;
   object-fit:contain;
-  background:transparent;
-  border-radius:8px;
-  box-shadow:0 25px 45px rgba(28,32,21,.25);
+  background:#fff;
+  border-radius:0;
+  box-shadow:none;
 }
 .current-cover-stack .current-cover-item .cover-frame:not(:has(img)){
   aspect-ratio:2/3;
