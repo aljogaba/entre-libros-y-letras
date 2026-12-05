@@ -49,19 +49,38 @@
     if (!target) return;
     const books = await loadJson('books.json');
     if (!books) return showLocalServerHint(target);
-    const b = books.find(x => x.current) || books.at(-1);
-    target.innerHTML = `<article class="current-card">
-      ${coverMarkup(b,true)}
-      <div class="current-copy">
-        <span class="status-pill">${escapeHtml(b.status)}</span>
+
+    // El atril admite una o dos lecturas simultáneas.
+    // La fuente de verdad sigue siendo books.json: basta con marcar current:true.
+    const marked = books.filter(x => x.current);
+    const current = marked.length ? marked.slice(0, 2) : [books.at(-1)];
+    const multiple = current.length === 2;
+
+    const covers = `<div class="current-cover-stack ${multiple ? 'is-double' : 'is-single'}">
+      ${current.map((b, i) => `<div class="current-cover-item current-cover-item-${i + 1}">${coverMarkup(b, true)}</div>`).join('')}
+    </div>`;
+
+    const readings = `<div class="current-reading-list ${multiple ? 'is-double' : 'is-single'}">
+      ${current.map(b => `<div class="current-reading-item">
         <h3>${escapeHtml(b.title)}</h3>
         <p class="current-author">${escapeHtml(b.author)}</p>
-        <p class="current-note">${escapeHtml(b.note)}</p>
+      </div>`).join('')}
+    </div>`;
+
+    const note = multiple
+      ? 'Dos lecturas comparten el atril durante este periodo.'
+      : current[0].note;
+
+    target.innerHTML = `<article class="current-card">
+      ${covers}
+      <div class="current-copy ${multiple ? 'is-multiple' : 'is-single'}">
+        <span class="status-pill">${multiple ? 'Leyendo · 2 lecturas' : escapeHtml(current[0].status)}</span>
+        ${readings}
+        <p class="current-note">${escapeHtml(note)}</p>
         <a class="text-link" href="lecturas.html">Ver todas las lecturas <span>→</span></a>
       </div>
     </article>`;
   }
-
   async function renderNews() {
     const target = $('#news-grid');
     if (!target) return;
@@ -101,7 +120,7 @@
     const items = await loadJson('gallery.json');
     if (!items) return showLocalServerHint(target);
     target.innerHTML = items.map(item => `<article class="gallery-card" tabindex="0" data-lightbox-trigger data-src="${item.src}" data-caption="${escapeHtml(item.title)} — ${escapeHtml(item.caption)}">
-      <img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="lazy" width="${item.width || 1200}" height="${item.height || 800}">
+      <img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="lazy" width="${item.width || 1200}" height="${item.height || 800}" onerror="this.closest(\'.gallery-card\').hidden=true">
       <div class="gallery-caption"><small>${escapeHtml(item.date)} · ${escapeHtml(item.format)}</small><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.caption)}</p></div>
     </article>`).join('');
     bindLightbox();
