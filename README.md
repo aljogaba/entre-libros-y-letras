@@ -75,8 +75,10 @@ Después abre el repositorio en **VS Code**.
 Edita `assets/data/books.json`.
 
 Reglas:
-- debe existir **una sola** lectura con `"current": true`;
-- la lectura vigente usa `"status": "Leyendo"`;
+- pueden existir **una o dos** lecturas con `"current": true`;
+- la lectura o las dos lecturas vigentes usan `"status": "Leyendo"`;
+- con una lectura, el inicio muestra una portada; con dos, `site.js` forma automáticamente un abanico dentro del mismo bloque visual;
+- no se crea otro archivo para alternar entre una y dos lecturas: la decisión se controla únicamente desde `books.json`;
 - al cerrar una lectura, cambia a `"current": false` y `"status": "Leído"`;
 - la nota debe describir públicamente la lectura o su lugar en la historia del club, no procesos administrativos.
 
@@ -120,7 +122,7 @@ Ejemplo:
 2026-10-29-presencial.webp
 ```
 
-Después agrega una sola ficha correspondiente en `assets/data/gallery.json` y haz que `src` apunte **directamente al archivo final**.
+Después agrega una sola ficha correspondiente en `assets/data/gallery.json` y haz que `src` apunte **directamente al archivo final**. La ficha puede prepararse antes de subir la foto: si el archivo todavía no existe, la tarjeta permanece oculta y aparece al recargar cuando la imagen ya está disponible.
 
 Reglas:
 - no usar SVG intermedios ni rutas indirectas para sustituir fotografías;
@@ -149,7 +151,7 @@ La línea del tiempo no es una bitácora de todas las sesiones. Se actualiza cua
 - `lecturas registradas`;
 - `encuentros documentados`.
 
-Después de añadir una nueva lectura o un nuevo encuentro documentado, comprueba que esas cifras coincidan con el contenido público.
+Después de añadir una nueva lectura o un nuevo encuentro documentado, comprueba que esas cifras coincidan con el contenido público. Si un periodo tiene dos títulos, ambos cuentan como lecturas registradas.
 
 No usar en esta sección cifras de inventario, asistencias, incidencias ni participación administrativa.
 
