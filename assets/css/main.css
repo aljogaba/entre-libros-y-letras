@@ -74,19 +74,44 @@ section[id]{scroll-margin-top:94px}
 }
 
 
-/* 2026-11: el atril admite una o dos lecturas actuales sin cambiar su huella visual */
-.current-cover-stack{position:relative;width:100%;aspect-ratio:2/3}
-.current-cover-stack .current-cover-item{position:absolute}
-.current-cover-stack .current-cover-item .cover-frame{width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto}
-.current-cover-stack.is-single .current-cover-item{inset:0}
-.current-cover-stack.is-double .current-cover-item{top:5%;bottom:5%;width:78%}
-.current-cover-stack.is-double .current-cover-item-1{left:1%;transform:rotate(-6deg);transform-origin:50% 90%;z-index:1}
-.current-cover-stack.is-double .current-cover-item-2{right:1%;transform:rotate(6deg);transform-origin:50% 90%;z-index:2}
+/* 2026-11: el atril admite una o dos lecturas actuales y respeta la proporción real de cada portada */
+.current-cover-stack{display:grid;place-items:center;width:100%;align-self:center}
+.current-cover-stack .current-cover-item{grid-area:1/1;width:100%;min-width:0}
+.current-cover-stack .current-cover-item .cover-frame{
+  width:100%;
+  height:auto;
+  max-width:none;
+  margin:0;
+  aspect-ratio:auto;
+  overflow:visible;
+  background:transparent;
+  box-shadow:none;
+}
+.current-cover-stack .current-cover-item .cover-frame img{
+  position:relative;
+  inset:auto;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  background:transparent;
+  border-radius:8px;
+  box-shadow:0 25px 45px rgba(28,32,21,.25);
+}
+.current-cover-stack .current-cover-item .cover-frame:not(:has(img)){
+  aspect-ratio:2/3;
+  overflow:hidden;
+  background:linear-gradient(145deg,var(--olive-dark),var(--olive));
+  box-shadow:0 25px 45px rgba(28,32,21,.25);
+}
+.current-cover-stack.is-single .current-cover-item{width:min(100%,340px)}
+.current-cover-stack.is-double .current-cover-item{width:78%}
+.current-cover-stack.is-double .current-cover-item-1{justify-self:start;transform:rotate(-6deg);transform-origin:50% 90%;z-index:1}
+.current-cover-stack.is-double .current-cover-item-2{justify-self:end;transform:rotate(6deg);transform-origin:50% 90%;z-index:2}
 .current-reading-list.is-double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:18px}
 .current-copy.is-multiple h3{font-size:clamp(1.8rem,3.3vw,3.7rem);line-height:1;letter-spacing:-.04em;margin:0 0 8px}
 .current-copy.is-multiple .current-author{font-size:1.05rem;margin:0}
 @media(max-width:900px){
-  .current-cover-stack{max-width:320px;margin:auto}
+  .current-cover-stack{max-width:360px;margin:auto}
 }
 @media(max-width:620px){
   .current-reading-list.is-double{grid-template-columns:1fr;gap:20px}
