@@ -124,9 +124,29 @@
     "title": "El tulipán negro",
     "author": "Alexandre Dumas",
     "period": "Noviembre 2026",
+    "status": "Leído",
+    "current": false,
+    "cover": "assets/images/books/el-tulipan-negro.jpg",
+    "note": "Lectura conversada en la sesión del 26 de noviembre de 2026."
+  },
+  {
+    "id": "avenida-10-de-julio",
+    "title": "Avenida 10 de Julio",
+    "author": "Nona Fernández",
+    "period": "Noviembre-diciembre 2026",
     "status": "Leyendo",
     "current": true,
-    "cover": "assets/images/books/el-tulipan-negro.jpg",
-    "note": "La lectura con la que Entre libros y letras abre esta nueva etapa del club."
+    "cover": "assets/images/books/avenida-10-de-julio.webp",
+    "note": "Una de las dos lecturas actuales seleccionadas para el mismo periodo."
+  },
+  {
+    "id": "el-libro-de-la-imaginacion",
+    "title": "El libro de la imaginación",
+    "author": "Edmundo Valadés (selección)",
+    "period": "Noviembre-diciembre 2026",
+    "status": "Leyendo",
+    "current": true,
+    "cover": "assets/images/books/el-libro-de-la-imaginacion.webp",
+    "note": "Lectura actual compartida en paralelo con Avenida 10 de Julio."
   }
 ]
