@@ -78,6 +78,7 @@ Reglas:
 - pueden existir **una o dos** lecturas con `"current": true`;
 - la lectura o las dos lecturas vigentes usan `"status": "Leyendo"`;
 - con una lectura, el inicio muestra una portada; con dos, `site.js` forma automáticamente un abanico dentro del mismo bloque visual;
+- en el atril las portadas respetan su **proporción natural**; la relación 2:3 se conserva únicamente como respaldo cuando falta una imagen;
 - no se crea otro archivo para alternar entre una y dos lecturas: la decisión se controla únicamente desde `books.json`;
 - al cerrar una lectura, cambia a `"current": false` y `"status": "Leído"`;
 - la nota debe describir públicamente la lectura o su lugar en la historia del club, no procesos administrativos.
