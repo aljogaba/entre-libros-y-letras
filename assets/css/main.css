@@ -72,3 +72,23 @@ section[id]{scroll-margin-top:94px}
   html{scroll-padding-top:84px}
   section[id]{scroll-margin-top:84px}
 }
+
+
+/* 2026-11: el atril admite una o dos lecturas actuales sin cambiar su huella visual */
+.current-cover-stack{position:relative;width:100%;aspect-ratio:2/3}
+.current-cover-stack .current-cover-item{position:absolute}
+.current-cover-stack .current-cover-item .cover-frame{width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto}
+.current-cover-stack.is-single .current-cover-item{inset:0}
+.current-cover-stack.is-double .current-cover-item{top:5%;bottom:5%;width:78%}
+.current-cover-stack.is-double .current-cover-item-1{left:1%;transform:rotate(-6deg);transform-origin:50% 90%;z-index:1}
+.current-cover-stack.is-double .current-cover-item-2{right:1%;transform:rotate(6deg);transform-origin:50% 90%;z-index:2}
+.current-reading-list.is-double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:18px}
+.current-copy.is-multiple h3{font-size:clamp(1.8rem,3.3vw,3.7rem);line-height:1;letter-spacing:-.04em;margin:0 0 8px}
+.current-copy.is-multiple .current-author{font-size:1.05rem;margin:0}
+@media(max-width:900px){
+  .current-cover-stack{max-width:320px;margin:auto}
+}
+@media(max-width:620px){
+  .current-reading-list.is-double{grid-template-columns:1fr;gap:20px}
+  .current-copy.is-multiple h3{font-size:clamp(1.8rem,9vw,2.8rem)}
+}
