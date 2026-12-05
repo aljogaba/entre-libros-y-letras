@@ -142,5 +142,12 @@
     "caption": "Entre libros y letras se reúne nuevamente para conversar, compartir y comenzar una nueva etapa del club.",
     "width": 1350,
     "height": 900
+  },
+  {
+    "src": "assets/images/meetings/2026-11-26-presencial.webp",
+    "date": "26 noviembre 2026",
+    "title": "Dos lecturas para cerrar el año",
+    "format": "Presencial",
+    "caption": "Encuentro del club en Mind Café, Tepatitlán, durante la sesión de noviembre."
   }
 ]
